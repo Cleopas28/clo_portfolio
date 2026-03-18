@@ -1,73 +1,95 @@
-'use client'
+"use client";
 
-import { skills } from '@/lib/data/portfolio'
-import { cn } from '@/lib/utils'
+import { skills } from "@/lib/data/portfolio";
+import { cn } from "@/lib/utils";
 
 const skillCategories = [
-  { key: 'frontend', label: 'Frontend', description: 'Core technologies' },
-  { key: 'architecture', label: 'Architecture', description: 'Systems design' },
-  { key: 'stateManagement', label: 'State', description: 'Data management' },
-  { key: 'tools', label: 'Tools', description: 'Development ecosystem' },
-] as const
+  { key: "frontend", label: "Frontend", icon: "01", accent: "primary" },
+  { key: "architecture", label: "Architecture", icon: "02", accent: "accent" },
+  { key: "stateManagement", label: "State", icon: "03", accent: "primary" },
+  { key: "tools", label: "Tools", icon: "04", accent: "accent" },
+] as const;
 
 export function Skills() {
   return (
-    <section className="py-24 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl" />
-      
+    <section className="py-32 relative overflow-hidden">
+      {/* Artistic background elements */}
+      <div className="absolute top-0 left-0 w-1/2 h-full">
+        <div className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-primary/5 blur-3xl animate-pulse-glow" />
+      </div>
+      <div className="absolute bottom-0 right-0 w-1/2 h-full">
+        <div
+          className="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full bg-accent/5 blur-3xl animate-pulse-glow"
+          style={{ animationDelay: "2s" }}
+        />
+      </div>
+
       <div className="relative z-10 mx-auto max-w-6xl px-6">
-        <header className="mb-16 text-center">
-          <h2 className="text-sm font-medium text-primary tracking-widest uppercase mb-4">
-            Technical Skills
+        <header className="mb-20">
+          <div className="flex items-center gap-4 mb-6">
+            <span className="text-sm font-mono text-primary tracking-widest uppercase">
+              Expertise
+            </span>
+            <span className="flex-1 h-px bg-gradient-to-r from-border to-transparent max-w-32" />
+          </div>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-foreground max-w-2xl text-balance">
+            Technologies I<span className="text-gradient block">Master</span>
           </h2>
-          <p className="text-3xl md:text-4xl font-semibold text-foreground max-w-2xl mx-auto text-balance">
-            Tools and technologies I work with
-          </p>
         </header>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 gap-6">
           {skillCategories.map((category, index) => (
             <div
               key={category.key}
               className={cn(
-                'group relative p-6 rounded-lg',
-                'bg-card border border-border/50',
-                'hover:border-primary/30 transition-all duration-300'
+                "group relative card-artistic rounded-xl p-8 hover-glow transition-all duration-500"
               )}
             >
-              <div className="space-y-4">
-                <div>
-                  <span className="text-xs text-muted-foreground font-mono">
-                    0{index + 1}
-                  </span>
-                  <h3 className="text-lg font-semibold text-foreground mt-1">
+              {/* Large background number */}
+              <span className="absolute top-4 right-6 text-8xl font-serif text-border/20 select-none group-hover:text-primary/10 transition-colors">
+                {category.icon}
+              </span>
+
+              <div className="relative space-y-6">
+                <div className="flex items-center gap-4">
+                  <div
+                    className={cn(
+                      "w-12 h-12 rounded-xl flex items-center justify-center text-lg font-mono font-bold",
+                      category.accent === "primary"
+                        ? "bg-primary/10 text-primary"
+                        : "bg-accent/10 text-accent"
+                    )}
+                  >
+                    {category.icon}
+                  </div>
+                  <h3 className="text-2xl font-semibold text-foreground">
                     {category.label}
                   </h3>
-                  <p className="text-xs text-muted-foreground">
-                    {category.description}
-                  </p>
                 </div>
 
-                <ul className="space-y-2">
-                  {skills[category.key].map((skill) => (
-                    <li
+                <div className="flex flex-wrap gap-2">
+                  {skills[category.key].map((skill, skillIndex) => (
+                    <span
                       key={skill}
-                      className="text-sm text-muted-foreground flex items-center gap-2"
+                      className={cn(
+                        "px-4 py-2 rounded-full text-sm font-medium transition-all duration-300",
+                        "bg-secondary/50 text-secondary-foreground border border-border/50",
+                        "hover:border-primary/50 hover:bg-primary/10 hover:text-foreground cursor-default"
+                      )}
+                      style={{ animationDelay: `${skillIndex * 50}ms` }}
                     >
-                      <span className="w-1 h-1 rounded-full bg-primary" />
                       {skill}
-                    </li>
+                    </span>
                   ))}
-                </ul>
+                </div>
               </div>
 
-              {/* Hover effect */}
-              <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              {/* Hover gradient overlay */}
+              <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
             </div>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }
